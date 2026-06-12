@@ -29,20 +29,11 @@ int main()
     std::vector<std::pair<std::string, std::string>> test_cases = { {"String; 2be reversed...", "gnirtS; eb2 desrever..."},{"Hello, world!", "olleH, dlrow!"},{"abc123 def456", "321cba 654fed"}, {"12345", "54321"},{"abc", "cba"}, {"a b c", "a b c"},
         {"ab cd ef", "ba dc fe"}, {"hello-world", "olleh-dlrow"}, {"hello.world", "olleh.dlrow"}, {"abc,,def", "cba,,fed"}, {"The quick brown fox", "ehT kciuq nworb xof"},{"!!!abc!!!", "!!!cba!!!"},{"123 abc 456", "321 cba 654"}, {"Test123!Data456?", "321tseT!654ataD?"} };
 
-    for (const auto& test : test_cases) {
-
-        const std::string& input = test.first;
-        const std::string& expected = test.second;
-
-        std::string actual = reverse_words(input);
-        std::cout << "Input    : " << input << '\n';
-        std::cout << "Expected : " << expected << '\n';
-        std::cout << "Actual   : " << actual << '\n';
-        std::cout << "--------------------------\n";
-
+     for (const auto& [input, expected] : test_cases){
+        const std::string actual = reverse_words(input);
+        std::cout << "Testing: " << input << '\n';
         assert(actual == expected);
-
-    }
+}
 
     std::cout << "\nAll tests passed!\n";
 
